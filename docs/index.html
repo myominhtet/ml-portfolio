@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script src="assets/examples.js?v=2" defer></script>
 
 </head>
 <body class="home">
@@ -33,8 +34,9 @@
 <div class="job">
 <p>I use Amazon Textract and language models to extract details from scanned reports and receipts. I built checks that flag missing amounts and conflicting names before staff review the Word draft.</p>
 <div class="links">
-<a href="experience.html">Read the OCR case study <span class="arr" aria-hidden="true">→</span></a>
-<a href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+<button type="button" class="demo-button" data-demo="experience" aria-label="Try demo for receipt review" aria-haspopup="dialog" hidden>Try demo</button>
+<a href="experience.html"><span class="long-label">Read the </span>OCR case study <span class="arr" aria-hidden="true">→</span></a>
+<a href="reports/experience.pdf" aria-label="Download the OCR case study PDF" download="Myo-Min-Htet-experience.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div>
 </div>
 </div>
@@ -51,8 +53,9 @@
 <div><dt>Accuracy</dt><dd>0.712627</dd></div>
 </dl>
 <div class="links">
-<a href="wsdm.html" aria-label="Read the Multilingual Chatbot Arena report">Read report <span class="arr" aria-hidden="true">→</span></a>
-<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/wsdm" aria-label="Multilingual Chatbot Arena source code">Source code <span class="ext" aria-hidden="true">↗</span></a>
+<button type="button" class="demo-button" data-demo="wsdm" aria-label="Try demo for Multilingual Chatbot Arena" aria-haspopup="dialog" hidden>Try demo</button>
+<a href="wsdm.html" aria-label="Read the Multilingual Chatbot Arena report"><span class="read-prefix">Read </span>report <span class="arr" aria-hidden="true">→</span></a>
+<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/wsdm" aria-label="Multilingual Chatbot Arena source code">Code <span class="ext" aria-hidden="true">↗</span></a>
 </div>
 </article><article class="project">
 <div class="tagline"><span class="award">Silver</span><span>ROGII · 2026</span></div>
@@ -63,8 +66,9 @@
 <div><dt>RMSE</dt><dd>7.545</dd></div>
 </dl>
 <div class="links">
-<a href="rogii.html" aria-label="Read the Wellbore Geology Prediction report">Read report <span class="arr" aria-hidden="true">→</span></a>
-<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/rogii" aria-label="Wellbore Geology Prediction source code">Source code <span class="ext" aria-hidden="true">↗</span></a>
+<button type="button" class="demo-button" data-demo="rogii" aria-label="Try demo for Wellbore Geology Prediction" aria-haspopup="dialog" hidden>Try demo</button>
+<a href="rogii.html" aria-label="Read the Wellbore Geology Prediction report"><span class="read-prefix">Read </span>report <span class="arr" aria-hidden="true">→</span></a>
+<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/rogii" aria-label="Wellbore Geology Prediction source code">Code <span class="ext" aria-hidden="true">↗</span></a>
 </div>
 </article><article class="project">
 <div class="tagline"><span class="award">Bronze</span><span>Kaggle · 2023</span></div>
@@ -75,10 +79,16 @@
 <div><dt>MAP@3</dt><dd>0.894498</dd></div>
 </dl>
 <div class="links">
-<a href="science-exam.html" aria-label="Read the LLM Science Exam report">Read report <span class="arr" aria-hidden="true">→</span></a>
-<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/science-exam" aria-label="LLM Science Exam source code">Source code <span class="ext" aria-hidden="true">↗</span></a>
+<button type="button" class="demo-button" data-demo="science-exam" aria-label="Try demo for LLM Science Exam" aria-haspopup="dialog" hidden>Try demo</button>
+<a href="science-exam.html" aria-label="Read the LLM Science Exam report"><span class="read-prefix">Read </span>report <span class="arr" aria-hidden="true">→</span></a>
+<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/science-exam" aria-label="LLM Science Exam source code">Code <span class="ext" aria-hidden="true">↗</span></a>
 </div>
 </article></div>
 </section>
+<dialog id="demo-dialog" aria-labelledby="demo-title">
+<form method="dialog"><button class="close" aria-label="Close demo" autofocus>×</button></form>
+<div data-example></div>
+<a class="full-report">Read full report <span class="arr" aria-hidden="true">→</span></a>
+</dialog>
 </main>
 </body></html>

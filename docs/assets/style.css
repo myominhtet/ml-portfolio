@@ -30,7 +30,7 @@ h1,h2,h3 {text-wrap:balance;font-weight:670;letter-spacing:-.055em;line-height:1
   text-transform:uppercase;
   letter-spacing:.09em;
 }
-.tagline,.repo,.next,.links,.section-title {display:flex;align-items:center}
+.tagline,.next,.links,.section-title {display:flex;align-items:center}
 .tagline {gap:1rem}
 .award {font-weight:700;letter-spacing:.11em}
 .project .award {font-size:.875rem}
@@ -146,7 +146,6 @@ a:hover .arr {transform:translateX(4px)}
 aside nav {position:sticky;top:36px;font-size:.93rem}
 aside h2 {margin-bottom:18px}
 aside a {display:block;margin:0 0 16px}
-aside .repo {border-top:1px solid var(--edge);padding-top:20px;gap:7px;font-weight:650}
 .text {font-size:1.105rem;line-height:1.74;overflow-wrap:anywhere}
 .text>p:first-child {font-size:1.285rem;line-height:1.6;color:var(--ink);letter-spacing:-.014em}
 .text p,.text ol,.text pre,.table-wrap {margin-bottom:1.35rem}
@@ -172,9 +171,7 @@ td {border-top:1px solid var(--edge)}
 }
 @media(max-width:830px) {
   .columns {display:flex;flex-direction:column;gap:28px;padding-top:26px}
-  aside nav>*:not(.repo) {display:none}
-  aside nav:empty,aside:not(:has(.repo)) {display:none}
-  aside .repo {margin:0;padding:0;border:0}
+  aside {display:none}
 }
 @media(max-width:700px) {
   .wrap {width:89%}
@@ -194,7 +191,7 @@ td {border-top:1px solid var(--edge)}
 }
 @media print {
   :root {--ink:#000;--paper:#fff;--faint:#eee;--edge:#aaa}
-  .back,aside,.text .next {display:none}
+  .back,aside,.text .next,.report-tools,.demo-button,[data-example] {display:none}
   .report {padding:0}
   .columns {display:block}
   .wrap {width:100%}
@@ -204,24 +201,167 @@ td {border-top:1px solid var(--edge)}
   h2,h3 {break-after:avoid}
   table,pre {break-inside:avoid}
 }
-[data-example] {padding:24px 26px;background:var(--faint);border:1px solid var(--edge);border-radius:14px;margin:2.2rem 0}
-[data-example] p {font-size:.94rem;line-height:1.55;margin:.25rem 0 0}
-[data-example] [role=group] {display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0}
-[data-example] button {cursor:pointer;font:600 .88rem/1.3 "DM Sans",sans-serif;border:1px solid var(--edge);color:var(--ink);background:var(--paper);border-radius:8px;padding:10px 14px}
+
+/* Report actions and reading column */
+.report-meta,.report-tools {display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.report-meta {justify-content:space-between}
+.report-tools {gap:.65rem}
+@media screen {
+  .competition .wrap {max-width:52rem}
+  .competition .columns {display:block}
+  .competition .report-title h1 {font-size:clamp(2rem,7vw,3.8rem);margin-bottom:1.4rem}
+  .competition .report-title {padding-bottom:2rem}
+  .report-tools a,.demo-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:2rem;
+    gap:.5rem;
+    padding:.62rem 1rem;
+    font:600 .905rem/1.3 "DM Sans",system-ui,sans-serif;
+    white-space:nowrap;
+    cursor:pointer;
+    border:1px solid var(--edge);
+    transition:border-color .18s;
+  }
+  .report-tools a:hover {text-decoration:none;border-color:var(--ink)}
+  .report-tools .demo-button,.demo-button {
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+  .demo-button::before {
+    content:"";
+    border-left:.55rem solid currentColor;
+    border-block:.35rem solid transparent;
+  }
+  .demo-button:hover,.demo-button:focus-visible {color:var(--ink);background:var(--paper)}
+  .demo-button[hidden] {display:none}
+  .project .links {gap:.9rem 1.15rem}
+  .project .demo-button {padding:.57rem .88rem;font-size:.88rem}
+  .links a {transition:border-color .18s}
+  .links a,.section-title a {padding-block:6px}
+}
+@media(min-width:901px) and (max-width:1200px), (max-width:375px) {
+  .project .links {font-size:.84rem;gap:.65rem;justify-content:space-between}
+  .project .demo-button {font-size:.82rem;padding:.58rem .7rem;gap:.32rem}
+}
+@media(min-width:901px) and (max-width:1010px) {
+  .project .links {gap:.4rem}
+  .project .links .read-prefix {display:none}
+  .project .links a::first-letter {text-transform:uppercase}
+}
+@media(max-width:600px) {
+  .long-label,.repo svg {display:none}
+  .report-tools,.job .links {gap:.55rem}
+  .job .links {justify-content:space-between}
+  .report-tools a,.demo-button {font-size:.85rem;padding:.65rem .82rem;gap:.4rem}
+  .competition .report-title h1 {font-size:clamp(2.1rem,9.8vw,3rem)}
+}
+@media(max-width:370px) {
+  .report-tools a,.job .links .demo-button {padding:.64rem .55rem;font-size:.805rem;gap:.25rem}
+  .report-tools,.job .links {gap:.44rem}
+  .job .links {font-size:.83rem}
+}
+
+/* Interactive examples */
+body:has(dialog[open]) {overflow:hidden}
+dialog {
+  width:min(35rem,92%);
+  max-height:90dvh;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--edge);
+  border-radius:1.2rem;
+  padding:clamp(1.25rem,4vw,2.25rem);
+  overscroll-behavior:contain;
+}
+dialog::backdrop {background:#000b;backdrop-filter:blur(7px)}
+.close {
+  position:absolute;
+  right:1rem;
+  top:1rem;
+  width:2.5rem;
+  height:2.5rem;
+  cursor:pointer;
+  border-radius:50%;
+  border:1px solid var(--edge);
+  color:inherit;
+  font:400 1.5rem/1 "DM Sans",sans-serif;
+  background:transparent;
+}
+.close:hover {background:var(--faint);border-color:currentColor}
+.full-report {display:inline-flex;gap:.55rem;align-items:center;font-size:.95rem;font-weight:650;margin-top:1.5rem}
+#demo {
+  margin:2.25rem 0;
+  scroll-margin-block:12vh;
+  border:1px solid var(--edge);
+  border-radius:1.2rem;
+  padding:clamp(1.25rem,4vw,2.25rem);
+}
+.demo-label {font:500 .72rem/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+dialog .demo-label {padding-right:2.4rem}
+[data-example] #demo-title {font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.13;letter-spacing:-.04em;margin:1.3rem 0 .65rem}
+[data-example] p {font-size:1rem;line-height:1.55;margin:0;text-wrap:pretty}
+[data-example] [role=group] {display:flex;flex-wrap:wrap;gap:.4rem;margin:1.4rem 0}
+[data-example] button {
+  cursor:pointer;
+  font:600 .9rem/1.3 "DM Sans",sans-serif;
+  border:1px solid var(--edge);
+  color:var(--ink);
+  background:var(--paper);
+  border-radius:.6rem;
+  padding:.65rem .9rem;
+  transition:border-color .15s;
+}
 [data-example] button:hover {border-color:var(--ink)}
 [data-example] button[aria-pressed=true] {background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.bar {display:grid;align-items:center;grid-template-columns:6.5rem 1fr 4rem;gap:.6rem;font:500 .9rem/2 var(--mono);color:var(--ink)}
-.bar div {height:10px;background:var(--edge);border-radius:3px}
-.bar i {height:100%;display:block;background:var(--ink);border-radius:3px}
+.result {border-block:1px solid var(--edge);padding:1.1rem 0}
+.result p {margin-top:1rem;font-size:.945rem}
+.run,.bar {display:grid;align-items:center;gap:.6rem;font:500 .9rem/2.1 var(--mono)}
+.run {grid-template-columns:2.5rem 1fr auto}
+.run:first-child {font-weight:700}
+.bar {grid-template-columns:6.5rem 1fr 4rem}
+.bar div {height:9px;background:var(--edge);border-radius:1rem}
+.bar i {height:100%;display:block;background:var(--ink);border-radius:inherit}
 .bar b {text-align:right}
-.bar+p {margin-top:1rem}
 @media(max-width:500px) {
-  [data-example] {padding:18px}
-  [data-example] button {padding:10px;font-size:.81rem}
-  .bar {font-size:.79rem;grid-template-columns:5rem 1fr 3.2rem}
+  [data-example] button {padding:.7rem .68rem;font-size:.82rem}
+  [data-example] p {font-size:.935rem}
+  .bar,.run {font-size:.8rem}
+  .bar {grid-template-columns:5rem 1fr 3.2rem}
+  .close {right:.75rem;top:.75rem}
+  .demo-label {font-size:.68rem}
+  [data-example] [role=group]:has(button:nth-child(4)) {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 }
-@media print {[data-example] {display:none}}
-.report-meta {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.download {border:1px solid var(--edge);padding:8px 14px;display:inline-flex;align-items:center;gap:10px;font-size:.925rem;font-weight:650;border-radius:9px}
-.download:hover {background:var(--faint)}
-@media print {.download {display:none}}
+@media(max-height:650px) {
+  dialog {padding:1.1rem}
+  dialog #demo-title {font-size:1.36rem;margin:.9rem 0 .45rem}
+  dialog [data-example] [role=group],dialog .result p {margin:.8rem 0}
+  dialog .result {padding:.6rem 0}
+  dialog .result p {margin-bottom:0}
+  .full-report {margin-top:.9rem}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  dialog[open] {animation:open-demo .2s ease-out}
+  .bar i {animation:grow .35s ease-out;transform-origin:left}
+  .run {animation:open-demo .24s ease-out}
+  @supports (animation-timeline:scroll()) {
+    .report::before {
+      content:"";
+      position:fixed;
+      z-index:1;
+      inset:0 0 auto;
+      height:3px;
+      background:var(--ink);
+      transform-origin:left;
+      animation:grow linear both;
+      animation-timeline:scroll(root);
+    }
+  }
+}
+@keyframes open-demo {from {opacity:0;transform:translateY(.6rem)}}
+@keyframes grow {from {transform:scaleX(0)} to {transform:scaleX(1)}}

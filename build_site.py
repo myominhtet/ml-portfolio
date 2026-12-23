@@ -29,9 +29,14 @@ CODE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
 MD = mistune.create_markdown(plugins=["table"])
 
 
-def page(title, summary, contents, *, slug=""):
+def page(title, summary, contents, *, slug="", competition=False):
     home = not slug
     canonical = PUBLIC if home else f"{PUBLIC}{slug}.html"
+    body_class = "home" if home else "report"
+    if competition:
+        body_class += " competition"
+    code_controls = """<link rel="stylesheet" href="assets/copy.css">
+<script src="assets/copy.js" defer></script>""" if competition else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -47,10 +52,11 @@ def page(title, summary, contents, *, slug=""):
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
-{"" if home else '<script src="assets/examples.js" defer></script>'}
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script src="assets/examples.js?v=2" defer></script>
+{code_controls}
 </head>
-<body class="{'home' if home else 'report'}">
+<body class="{body_class}">
 <main id="main">{contents}</main>
 </body></html>
 """
@@ -58,6 +64,11 @@ def page(title, summary, contents, *, slug=""):
 
 def award(r):
     return f'<span class="award">{r["medal"]}</span><span>{r["event"]} · {r["year"]}</span>'
+
+
+def demo_button(slug, title):
+    return (f'<button type="button" class="demo-button" data-demo="{slug}" '
+            f'aria-label="Try demo for {title}" aria-haspopup="dialog" hidden>Try demo</button>')
 
 
 def project(r):
@@ -71,8 +82,9 @@ def project(r):
 <div><dt>{r['metric']}</dt><dd>{r['score']}</dd></div>
 </dl>
 <div class="links">
-<a href="{slug}.html" aria-label="Read the {r['title']} report">Read report {ARROW}</a>
-<a href="{REPO}/tree/main/projects/{slug}" aria-label="{r['title']} source code">Source code {EXT}</a>
+{demo_button(slug, r["title"])}
+<a href="{slug}.html" aria-label="Read the {r['title']} report"><span class="read-prefix">Read </span>report {ARROW}</a>
+<a href="{REPO}/tree/main/projects/{slug}" aria-label="{r['title']} source code">Code {EXT}</a>
 </div>
 </article>"""
 
@@ -96,8 +108,9 @@ def home():
 <div class="job">
 <p>I use Amazon Textract and language models to extract details from scanned reports and receipts. I built checks that flag missing amounts and conflicting names before staff review the Word draft.</p>
 <div class="links">
-<a href="experience.html">Read the OCR case study {ARROW}</a>
-<a href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+{demo_button("experience", "receipt review")}
+<a href="experience.html"><span class="long-label">Read the </span>OCR case study {ARROW}</a>
+<a href="reports/experience.pdf" aria-label="Download the OCR case study PDF" download="Myo-Min-Htet-experience.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div>
 </div>
 </div>
@@ -107,13 +120,19 @@ def home():
 <a href="{KAGGLE}">Competition history {EXT}</a></div>
 <div class="projects">{''.join(project(r) for r in REPORTS if "medal" in r)}</div>
 </section>
+<dialog id="demo-dialog" aria-labelledby="demo-title">
+<form method="dialog"><button class="close" aria-label="Close demo" autofocus>×</button></form>
+<div data-example></div>
+<a class="full-report">Read full report {ARROW}</a>
+</dialog>
 """
     return page("Machine learning engineer", intro, body)
 
 
 def report(i, r):
     slug = r["slug"]
-    path = "projects/" + slug if i < 3 else "experience"
+    is_project = "medal" in r
+    path = "projects/" + slug if is_project else "experience"
     text = (ROOT / path / "README.md").read_text(encoding="utf-8")
     heading, subhead, rest = text.split("\n\n", 2)
     anchors = []
@@ -121,7 +140,8 @@ def report(i, r):
     def section(match):
         name = match[1]
         anchor = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-        anchors.append(f'<a href="#{anchor}">{name}</a>')
+        if not is_project:
+            anchors.append(f'<a href="#{anchor}">{name}</a>')
         return f'<h2 id="{anchor}">{name}</h2>'
 
     content = re.sub(r"<h2>(.*?)</h2>", section, MD(rest))
@@ -132,27 +152,34 @@ def report(i, r):
     anchor = f'<h2 id="{before}">'
     if anchor not in content:
         raise ValueError(f"Missing illustration anchor {before}")
-    content = content.replace(anchor, f'<div data-example="{slug}" hidden></div>\n' + anchor)
-    source = f'<a class="repo" href="{REPO}/tree/main/{path}">{CODE} Source code {EXT}</a>' if i < 3 else ""
-    if i < 3:
+    content = content.replace(anchor, f'<div data-example="{slug}" id="demo" tabindex="-1" hidden></div>\n' + anchor)
+    if is_project:
+        sidebar = ""
+        source = f'<a class="repo" href="{REPO}/tree/main/{path}">{CODE} Source code {EXT}</a>'
         meta = award(r)
         stats = f'<b>{r["rank"]} of {r["teams"]}</b> teams <span>·</span> <b>{r["score"]}</b> final {r["metric"] if i else "accuracy"}'
     else:
+        sidebar = f'<aside><nav aria-label="In this report"><h2>On this page</h2>{"".join(anchors)}</nav></aside>'
+        source = ""
         meta = '<span>Experience · Document engineering</span>'
         stats = escape(subhead.strip("*"))
     nxt = REPORTS[(i + 1) % len(REPORTS)]
     body = f"""<div class="wrap">
 <div class="report-title">
-<a class="back" href="index.html#{'solutions' if i < 3 else 'experience'}">← Portfolio</a>
+<a class="back" href="index.html#{'solutions' if is_project else 'experience'}">← Portfolio</a>
 <div class="tagline">{meta}</div><h1>{r['title']}</h1>
 <div class="report-meta"><div class="stats">{stats}</div>
-<a class="download" href="reports/{slug}.pdf" download="Myo-Min-Htet-{slug}.pdf">Download PDF <span aria-hidden="true">↓</span></a></div></div>
+<div class="report-tools">
+<a href="#demo" class="demo-button" hidden>Try demo</a>
+{source}
+<a class="download" aria-label="Download PDF" href="reports/{slug}.pdf" download="Myo-Min-Htet-{slug}.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
+</div></div></div>
 <div class="columns">
-<aside><nav aria-label="In this report"><h2>On this page</h2>{''.join(anchors)}{source}</nav></aside>
+{sidebar}
 <article class="text">{content}
 <a class="next" href="{nxt['slug']}.html"><span><small>Up next</small>{nxt['title']}</span>{ARROW}</a>
 </article></div></div>"""
-    return page(r["title"], r["summary"], body, slug=slug)
+    return page(r["title"], r["summary"], body, slug=slug, competition=is_project)
 
 
 if __name__ == "__main__":

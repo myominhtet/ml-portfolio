@@ -13,8 +13,9 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
-<script src="assets/examples.js" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script src="assets/examples.js?v=2" defer></script>
+
 </head>
 <body class="report">
 <main id="main"><div class="wrap">
@@ -22,7 +23,11 @@
 <a class="back" href="index.html#experience">← Portfolio</a>
 <div class="tagline"><span>Experience · Document engineering</span></div><h1>OCR for legal document review</h1>
 <div class="report-meta"><div class="stats">AI Engineer · Singapore law firm · Remote · April 2026 to present</div>
-<a class="download" href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf">Download PDF <span aria-hidden="true">↓</span></a></div></div>
+<div class="report-tools">
+<a href="#demo" class="demo-button" hidden>Try demo</a>
+
+<a class="download" aria-label="Download PDF" href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
+</div></div></div>
 <div class="columns">
 <aside><nav aria-label="In this report"><h2>On this page</h2><a href="#keeping-a-missing-amount-visible">Keeping a missing amount visible</a><a href="#from-scan-to-draft">From scan to draft</a><a href="#how-i-test-the-workflow">How I test the workflow</a></nav></aside>
 <article class="text"><p>I work on a document pipeline that turns scanned reports and receipts into editable Word drafts. One of the most important design decisions is what to do when a page is legible enough to identify a receipt, but the amount is unreadable.</p>
@@ -56,7 +61,7 @@
 </tbody>
 </table></div>
 <p>This example uses invented values. A later extraction that fails to read a previously recorded amount must also leave the earlier value intact.</p>
-<div data-example="experience" hidden></div>
+<div data-example="experience" id="demo" tabindex="-1" hidden></div>
 <h2 id="from-scan-to-draft">From scan to draft</h2>
 <p>I work across the Python API and background workers. Documents arrive in Amazon S3. Workers use SQS to coordinate OCR jobs with Amazon Textract. The pipeline preserves page boundaries so staff can locate the source of a proposed field.</p>
 <p>A language model proposes structured values from the OCR text. Validation checks for missing evidence, conflicting identities and incomplete amounts. Staff can review or correct those values before relying on the draft. The document service assembles the reviewed information into editable Word templates.</p>
