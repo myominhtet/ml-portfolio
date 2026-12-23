@@ -141,7 +141,8 @@ def report(i, r):
 <div class="report-title">
 <a class="back" href="index.html#{'solutions' if i < 3 else 'experience'}">← Portfolio</a>
 <div class="tagline">{meta}</div><h1>{r['title']}</h1>
-<div class="stats">{stats}</div></div>
+<div class="report-meta"><div class="stats">{stats}</div>
+<a class="download" href="reports/{slug}.pdf" download="Myo-Min-Htet-{slug}.pdf">Download PDF <span aria-hidden="true">↓</span></a></div></div>
 <div class="columns">
 <aside><nav aria-label="In this report"><h2>On this page</h2>{''.join(anchors)}{source}</nav></aside>
 <article class="text">{content}

@@ -20,9 +20,11 @@ I build systems that turn scanned documents into editable drafts. My competition
 
 The scores come from Kaggle’s final leaderboards. The runnable examples are compact reconstructions. The reports explain what changed and credit the original work. No competition data or trained weights are bundled.
 
+Download the PDF reports for [WSDM Cup](docs/reports/wsdm.pdf), [ROGII](docs/reports/rogii.pdf) and [LLM Science Exam](docs/reports/science-exam.pdf).
+
 ## Current work
 
-[OCR for legal document review](experience/README.md) follows a receipt through extraction, review and a retry. The example uses fictional amounts. It covers the Python backend, Amazon Textract, structured extraction and Word generation without exposing client documents or company source code.
+[OCR for legal document review](experience/README.md) ([PDF](docs/reports/experience.pdf)) follows a receipt through extraction, review and a retry. The example uses fictional amounts. It covers the Python backend, Amazon Textract, structured extraction and Word generation without exposing client documents or company source code.
 
 ## Run locally
 
@@ -40,4 +42,4 @@ python3 -m unittest discover -s projects/rogii -v
 python3 -m unittest discover -s projects/science-exam -v
 ```
 
-Each report includes instructions for using local data or model checkpoints. To browse the rendered portfolio offline, open [docs/index.html](docs/index.html) in a browser. After editing a report, install `mistune==3.0.2` and run `python3 build_site.py` to refresh the HTML. The [DM Sans license](docs/assets/OFL.txt) applies to the bundled font.
+Each report includes instructions for using local data or model checkpoints. To browse the rendered portfolio offline, open [docs/index.html](docs/index.html) in a browser. After editing a report, install `mistune==3.0.2` and run `python3 build_site.py` to refresh the HTML. For updated PDFs, install Playwright, run `python3 -m playwright install chromium` and then `python3 export_reports.py`. The [DM Sans license](docs/assets/OFL.txt) applies to the bundled font.
