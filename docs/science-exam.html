@@ -13,8 +13,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
-<script src="assets/examples.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=5">
 <link rel="stylesheet" href="assets/copy.css">
 <script src="assets/copy.js" defer></script>
 </head>
@@ -25,7 +24,6 @@
 <div class="tagline"><span class="award">Bronze</span><span>Kaggle · 2023</span></div><h1>LLM Science Exam</h1>
 <div class="report-meta"><div class="stats"><b>266th of 2,664</b> teams <span>·</span> <b>0.894498</b> final MAP@3</div>
 <div class="report-tools">
-<a href="#demo" class="demo-button" hidden>Try demo</a>
 <a class="repo" href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/science-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Source code <span class="ext" aria-hidden="true">↗</span></a>
 <a class="download" aria-label="Download PDF" href="reports/science-exam.pdf" download="Myo-Min-Htet-science-exam.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div></div></div>
@@ -68,7 +66,6 @@
 <p>I built one context per collection from the retrieved bodies, capped each at 5,120 <strong>characters</strong>, then scored A through E with each checkpoint. One reader used <a href="https://www.kaggle.com/datasets/mgoksu/llm-science-run-context-2">the public context model from mgoksu</a>. The other checkpoint is private.</p>
 <p>I applied softmax to each of the six sets of logits and averaged the resulting probabilities. This bounds each reader’s influence. A very large raw score from one reader can otherwise overwhelm several readers that agree on a different choice.</p>
 <p>My submitted notebook <strong>version 19</strong> scored <strong>0.898252</strong> on the public split and <strong>0.894498</strong> on the final split. A later experiment scored 0.895963 public and 0.896113 private. Only the earlier result counted toward my medal. That gap is why I keep the version number with each evaluation.</p>
-<div data-example="science-exam" id="demo" tabindex="-1" hidden></div>
 <h2 id="run-the-reconstruction">Run the reconstruction</h2>
 <p>From this directory, use Python 3.10 or later. The example searches a tiny collection of invented passages and combines fixed example logits. It needs no downloads beyond the Python dependencies.</p>
 <pre><code class="language-bash">python3 -m pip install -r requirements.txt

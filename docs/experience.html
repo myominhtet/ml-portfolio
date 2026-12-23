@@ -13,8 +13,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
-<script src="assets/examples.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=5">
 
 </head>
 <body class="report">
@@ -24,7 +23,6 @@
 <div class="tagline"><span>Experience · Document engineering</span></div><h1>OCR for legal document review</h1>
 <div class="report-meta"><div class="stats">AI Engineer · Singapore law firm · Remote · April 2026 to present</div>
 <div class="report-tools">
-<a href="#demo" class="demo-button" hidden>Try demo</a>
 
 <a class="download" aria-label="Download PDF" href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div></div></div>
@@ -61,7 +59,6 @@
 </tbody>
 </table></div>
 <p>This example uses invented values. A later extraction that fails to read a previously recorded amount must also leave the earlier value intact.</p>
-<div data-example="experience" id="demo" tabindex="-1" hidden></div>
 <h2 id="from-scan-to-draft">From scan to draft</h2>
 <p>I work across the Python API and background workers. Documents arrive in Amazon S3. Workers use SQS to coordinate OCR jobs with Amazon Textract. The pipeline preserves page boundaries so staff can locate the source of a proposed field.</p>
 <p>A language model proposes structured values from the OCR text. Validation checks for missing evidence, conflicting identities and incomplete amounts. Staff can review or correct those values before relying on the draft. The document service assembles the reviewed information into editable Word templates.</p>

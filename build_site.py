@@ -52,8 +52,7 @@ def page(title, summary, contents, *, slug="", competition=False):
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
-<script src="assets/examples.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=5">
 {code_controls}
 </head>
 <body class="{body_class}">
@@ -64,11 +63,6 @@ def page(title, summary, contents, *, slug="", competition=False):
 
 def award(r):
     return f'<span class="award">{r["medal"]}</span><span>{r["event"]} · {r["year"]}</span>'
-
-
-def demo_button(slug, title):
-    return (f'<button type="button" class="demo-button" data-demo="{slug}" '
-            f'aria-label="Try demo for {title}" aria-haspopup="dialog" hidden>Try demo</button>')
 
 
 def project(r):
@@ -82,9 +76,8 @@ def project(r):
 <div><dt>{r['metric']}</dt><dd>{r['score']}</dd></div>
 </dl>
 <div class="links">
-{demo_button(slug, r["title"])}
-<a href="{slug}.html" aria-label="Read the {r['title']} report"><span class="read-prefix">Read </span>report {ARROW}</a>
-<a href="{REPO}/tree/main/projects/{slug}" aria-label="{r['title']} source code">Code {EXT}</a>
+<a href="{slug}.html" aria-label="Read the {r['title']} report">Read report {ARROW}</a>
+<a href="{REPO}/tree/main/projects/{slug}" aria-label="{r['title']} source code">Source code {EXT}</a>
 </div>
 </article>"""
 
@@ -108,7 +101,6 @@ def home():
 <div class="job">
 <p>I use Amazon Textract and language models to extract details from scanned reports and receipts. I built checks that flag missing amounts and conflicting names before staff review the Word draft.</p>
 <div class="links">
-{demo_button("experience", "receipt review")}
 <a href="experience.html"><span class="long-label">Read the </span>OCR case study {ARROW}</a>
 <a href="reports/experience.pdf" aria-label="Download the OCR case study PDF" download="Myo-Min-Htet-experience.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div>
@@ -120,11 +112,6 @@ def home():
 <a href="{KAGGLE}">Competition history {EXT}</a></div>
 <div class="projects">{''.join(project(r) for r in REPORTS if "medal" in r)}</div>
 </section>
-<dialog id="demo-dialog" aria-labelledby="demo-title">
-<form method="dialog"><button class="close" aria-label="Close demo" autofocus>×</button></form>
-<div data-example></div>
-<a class="full-report">Read full report {ARROW}</a>
-</dialog>
 """
     return page("Machine learning engineer", intro, body)
 
@@ -147,12 +134,6 @@ def report(i, r):
     content = re.sub(r"<h2>(.*?)</h2>", section, MD(rest))
     content = re.sub(r'href="([\w.-]+\.(?:py|txt))"', rf'href="{REPO}/blob/main/{path}/\1"', content)
     content = content.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
-    # Place the optional interactive illustration alongside the relevant method.
-    before = ("how-we-trained-the-judge", "run-the-reconstruction", "run-the-reconstruction", "from-scan-to-draft")[i]
-    anchor = f'<h2 id="{before}">'
-    if anchor not in content:
-        raise ValueError(f"Missing illustration anchor {before}")
-    content = content.replace(anchor, f'<div data-example="{slug}" id="demo" tabindex="-1" hidden></div>\n' + anchor)
     if is_project:
         sidebar = ""
         source = f'<a class="repo" href="{REPO}/tree/main/{path}">{CODE} Source code {EXT}</a>'
@@ -170,7 +151,6 @@ def report(i, r):
 <div class="tagline">{meta}</div><h1>{r['title']}</h1>
 <div class="report-meta"><div class="stats">{stats}</div>
 <div class="report-tools">
-<a href="#demo" class="demo-button" hidden>Try demo</a>
 {source}
 <a class="download" aria-label="Download PDF" href="reports/{slug}.pdf" download="Myo-Min-Htet-{slug}.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div></div></div>

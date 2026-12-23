@@ -13,8 +13,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=4">
-<script src="assets/examples.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=5">
 <link rel="stylesheet" href="assets/copy.css">
 <script src="assets/copy.js" defer></script>
 </head>
@@ -25,7 +24,6 @@
 <div class="tagline"><span class="award">Silver</span><span>ROGII · 2026</span></div><h1>Wellbore Geology Prediction</h1>
 <div class="report-meta"><div class="stats"><b>85th of 6,125</b> teams <span>·</span> <b>7.545</b> final RMSE</div>
 <div class="report-tools">
-<a href="#demo" class="demo-button" hidden>Try demo</a>
 <a class="repo" href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/rogii"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Source code <span class="ext" aria-hidden="true">↗</span></a>
 <a class="download" aria-label="Download PDF" href="reports/rogii.pdf" download="Myo-Min-Htet-rogii.pdf"><span><span class="long-label">Download </span>PDF</span> <span aria-hidden="true">↓</span></a>
 </div></div></div>
@@ -73,7 +71,6 @@
 </tbody>
 </table></div>
 <p>Turning the multiplier up from 1.5 to 2.4 cut public error by 0.063 but increased private error by 0.114. The private scores became available after the deadline. My takeaway was to check sensitivity across entire held-out wells before trusting a small improvement on one leaderboard split.</p>
-<div data-example="rogii" id="demo" tabindex="-1" hidden></div>
 <h2 id="run-the-reconstruction">Run the reconstruction</h2>
 <p>The <a href="https://github.com/myominhtet/ml-portfolio/blob/main/projects/rogii/wellbore.py">CPU example</a> trains one small LightGBM model and holds out every fourth well. It excludes the held-out wells from both training and the pool of neighbors. Run these commands in this directory with Python 3.10 to 3.12 in a clean environment.</p>
 <pre><code class="language-bash">python3 -m pip install -r requirements.txt

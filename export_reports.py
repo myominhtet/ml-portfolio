@@ -41,7 +41,7 @@ COMPACT = """
 def export(page, slug, split):
     page.goto((SITE / f"{slug}.html").as_uri())
     page.evaluate("""() => {
-      const omit = "header, footer, aside, .next, .back, .skip, .report-tools, [data-example]";
+      const omit = "header, footer, aside, .next, .back, .skip, .report-tools";
       document.querySelectorAll(omit).forEach(el => el.remove());
       document.querySelectorAll("a").forEach(link => {
         if (link.protocol === "file:") throw new Error("Local link in PDF");
