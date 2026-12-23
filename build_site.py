@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
 GITHUB = "https://github.com/myominhtet"
 REPO = GITHUB + "/ml-portfolio"
+PUBLIC = "https://myominhtet.github.io/"
 KAGGLE = "https://www.kaggle.com/myominhtet/competitions"
 REPORTS = [
     dict(slug="wsdm", medal="Gold", title="Multilingual Chatbot Arena", event="WSDM Cup",
@@ -29,8 +30,10 @@ CODE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curr
 MD = mistune.create_markdown(plugins=["table"])
 
 
-def page(title, summary, contents, *, home=False):
+def page(title, summary, contents, *, slug=""):
+    home = not slug
     base = "" if home else "index.html"
+    canonical = PUBLIC if home else f"{PUBLIC}{slug}.html"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +41,12 @@ def page(title, summary, contents, *, home=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Myo Min Htet</title>
 <meta name="description" content="{escape(summary)}">
-<meta name="theme-color" content="#fcfbf8">
+<link rel="canonical" href="{canonical}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:title" content="Myo Min Htet · {escape(title)}">
+<meta property="og:description" content="{escape(summary)}">
+<meta property="og:type" content="{'website' if home else 'article'}">
+<meta name="theme-color" content="#f5f7fb">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -48,8 +56,8 @@ def page(title, summary, contents, *, home=False):
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main">
 <a class="brand" href="index.html" aria-label="Myo Min Htet home"><img width="35" height="35" src="assets/mark.svg" alt="">MMH</a>
-<a href="{base}#solutions">Solutions</a>
 <a href="{base}#experience">Experience</a>
+<a href="{base}#solutions">Kaggle</a>
 <a class="git" href="{GITHUB}">GitHub {EXT}</a>
 </nav></header>
 <main id="main">{contents}</main>
@@ -77,34 +85,39 @@ def project(r):
 
 
 def home():
-    intro = ("I build OCR systems for a Singapore law firm. My Kaggle work spans "
-             "multilingual chatbots, wellbore geology and open-book question answering.")
+    intro = ("I’m an AI engineer at a Singapore law firm. I build software that reads "
+             "scanned documents and helps staff check the details before drafting a report.")
     body = f"""<div class="hero"><div class="wrap">
 <div class="bio">
 <div class="eyebrow"><span class="spark"></span>Machine learning engineer</div>
 <h1>Myo Min Htet<span>.</span></h1>
 <p>{intro}</p>
-<div class="buttons"><a class="button" href="#solutions">Explore solutions <span aria-hidden="true">↓</span></a>
-<a href="{KAGGLE}">Kaggle profile {EXT}</a></div>
+<div class="buttons"><a class="button" href="#experience">Work experience <span aria-hidden="true">↓</span></a>
+<a href="#solutions">Kaggle solutions <span aria-hidden="true">↓</span></a></div>
 </div>
 <img class="hero-art" src="assets/medals.svg" width="580" height="408" alt="Gold, silver and bronze Kaggle competition medals">
 </div></div>
-<section class="wrap solutions" id="solutions">
-<div class="section-title"><h2>Kaggle solutions</h2><a href="{KAGGLE}">Competition history {EXT}</a></div>
-<div class="cards">{''.join(project(r) for r in REPORTS[:-1])}</div>
-</section>
-<section class="wrap work" id="experience">
-<div><div class="eyebrow">Current role · AI engineer</div>
-<h2>OCR for legal document review</h2>
-<p>I turn scanned reports and receipts into editable Word drafts. One problem I work on is how to keep an unreadable amount visible until a reviewer can check it.</p>
-<a href="experience.html">Read the case study {ARROW}</a></div>
+<section class="wrap experience" id="experience" aria-labelledby="work-heading">
+<div class="section-title"><h2 id="work-heading">Work experience</h2></div>
+<div class="work">
+<div class="job"><div class="eyebrow">April 2026 – Present</div>
+<h3>AI Engineer</h3>
+<p class="company">Singapore law firm · Remote</p>
+<p>I use Amazon Textract and language models to extract details from scanned reports and receipts. I built checks that flag missing amounts and conflicting names before staff review the Word draft.</p>
+<div class="job-links"><a href="experience.html">Read the OCR case study {ARROW}</a>
+<a href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf">Download PDF <span aria-hidden="true">↓</span></a></div></div>
 <div class="invoice"><div class="paper">
 <div class="paper-head"><b>Receipt review</b><span>Example</span></div>
 <div>Receipt 01 <strong>120.00</strong></div>
 <div>Receipt 02 <strong class="uncertain">Check amount</strong></div>
 <div class="subtotal">Known subtotal <strong>120.00</strong></div>
-</div></div></section>"""
-    return page("Machine learning engineer", intro, body, home=True)
+</div></div></div></section>
+<section class="wrap solutions" id="solutions">
+<div class="section-title"><h2>Kaggle solutions</h2><a href="{KAGGLE}">Competition history {EXT}</a></div>
+<div class="cards">{''.join(project(r) for r in REPORTS[:-1])}</div>
+</section>
+"""
+    return page("Machine learning engineer", intro, body)
 
 
 def report(i, r):
@@ -148,7 +161,7 @@ def report(i, r):
 <article class="text">{content}
 <a class="next" href="{nxt['slug']}.html"><span><small>Up next</small>{nxt['title']}</span>{ARROW}</a>
 </article></div></div>"""
-    return page(r["title"], r["summary"], body)
+    return page(r["title"], r["summary"], body, slug=slug)
 
 
 if __name__ == "__main__":

@@ -62,7 +62,7 @@ def export(page, slug, split):
         header_template=f'<div style="font:600 10px sans-serif;color:#204ce2;{layout}">'
                         '<span>MYO MIN HTET</span><span>MACHINE LEARNING ENGINEER</span></div>',
         footer_template=f'<div style="font:10px sans-serif;color:#445474;{layout}">'
-                        f'<span>myominhtet.github.io/ml-portfolio/{slug}.html</span>'
+                        f'<span>myominhtet.github.io/{slug}.html</span>'
                         '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     )
 

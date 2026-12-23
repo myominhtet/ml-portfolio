@@ -4,7 +4,15 @@
 
 I build systems that turn scanned documents into editable drafts. My competition work spans human preferences, geological prediction and open-book question answering.
 
-[Portfolio](https://myominhtet.github.io/ml-portfolio/) · [Kaggle results](https://www.kaggle.com/myominhtet/competitions) · [GitHub](https://github.com/myominhtet)
+[Portfolio](https://myominhtet.github.io/) · [Kaggle results](https://www.kaggle.com/myominhtet/competitions) · [GitHub](https://github.com/myominhtet)
+
+## Work experience
+
+**AI Engineer · Singapore law firm · Remote · April 2026 to present**
+
+I build software that turns scanned reports and receipts into editable Word drafts. I use Amazon Textract and language models to extract fields, preserve page references and flag missing information for review.
+
+[Read the OCR case study](experience/README.md) · [Download the PDF](docs/reports/experience.pdf)
 
 ## Three Kaggle solutions
 
@@ -21,10 +29,6 @@ I build systems that turn scanned documents into editable drafts. My competition
 The scores come from Kaggle’s final leaderboards. The runnable examples are compact reconstructions. The reports explain what changed and credit the original work. No competition data or trained weights are bundled.
 
 Download the PDF reports for [WSDM Cup](docs/reports/wsdm.pdf), [ROGII](docs/reports/rogii.pdf) and [LLM Science Exam](docs/reports/science-exam.pdf).
-
-## Current work
-
-[OCR for legal document review](experience/README.md) ([PDF](docs/reports/experience.pdf)) follows a receipt through extraction, review and a retry. The example uses fictional amounts. It covers the Python backend, Amazon Textract, structured extraction and Word generation without exposing client documents or company source code.
 
 ## Run locally
 

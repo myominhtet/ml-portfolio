@@ -58,7 +58,7 @@ h1,h2,h3 {text-wrap:balance;font-weight:670;letter-spacing:-.055em;line-height:1
 .button {padding:14px 22px;background:var(--blue);color:#fff;border-radius:9px;display:inline-flex;align-items:center;gap:16px}
 .button span {font:1.23rem/1 Arial}
 .button:hover {color:white;background:#143bb9}
-.solutions {padding:64px 0 72px}
+.experience,.solutions {padding-top:56px}
 .section-title,.actions,.tagline {justify-content:space-between}
 .section-title {margin-bottom:26px;gap:16px}
 .section-title a {font-size:.94rem;color:var(--body);font-weight:550}
@@ -84,7 +84,10 @@ dd small {font-size:.81rem;color:#516079;font-weight:500;letter-spacing:-.005em}
 .actions a:hover,.work a:hover {text-decoration:underline;text-underline-offset:4px}
 .source {color:var(--body);font-size:.89rem;gap:5px}
 .work {display:grid;grid-template-columns:1.2fr 1fr;gap:60px;background:#102040;color:white;border-radius:20px;padding:58px 6%;align-items:center}
-.work h2 {margin-top:20px}
+.job h3 {font-size:clamp(2rem,3vw,2.52rem);margin:14px 0 5px}
+.job p.company {margin:0;color:white;font-size:1.12rem;font-weight:550}
+.job-links {display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap}
+.job-links a:last-child {color:#b6cfff;font-size:.92rem}
 .work .eyebrow {color:#a7c6ff}
 .work p {margin:1rem 0 1.6rem;color:#cfdaed;font-size:1.065rem}
 .work a {font-weight:650}
@@ -170,11 +173,13 @@ td {border-top:1px solid var(--edge)}
   .bio p {font-size:1rem;max-width:none}
   .buttons {margin-top:23px;gap:22px}
   .button {padding:13px 16px;gap:10px}
-  .solutions {padding:42px 0}
+  .experience,.solutions {padding-top:36px}
   .section-title {margin-bottom:21px}
   .section-title a {display:none}
   .project {padding:22px}
-  .work {grid-template-columns:1fr;padding:34px 25px}
+  .work {grid-template-columns:1fr;padding:31px 24px}
+  .work p {font-size:1rem}
+  .job p.company {font-size:1rem}
   .invoice {padding:9px}
   .invoice:before {inset:9px}
   .paper-head b {font-size:1rem}
@@ -193,7 +198,7 @@ td {border-top:1px solid var(--edge)}
 }
 @media(max-width:370px) {
   header nav,.buttons {gap:12px;font-size:.78rem}
-  .button {padding:12px}
+  .button {padding:12px;gap:5px}
   .work {padding:27px 19px}
 }
 @media(prefers-reduced-motion:reduce) {
