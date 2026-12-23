@@ -13,15 +13,72 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 
 </head>
 <body class="home">
 <main id="main"><div class="bio">
-<p class="eyebrow">Machine learning engineer</p>
-<h1>Myo Min Htet</h1>
+<div><p class="eyebrow">Machine learning engineer</p>
+<h1>Myo Min Htet</h1></div>
 <p class="intro">I’m an AI engineer at a Singapore law firm. I build software that reads scanned documents and helps staff check the details before drafting a report.</p>
 </div>
-<img class="hero-art" src="assets/medals.svg" width="580" height="408" alt="Gold, silver and bronze Kaggle competition medals">
+<section id="experience" aria-labelledby="work-heading">
+<h2 id="work-heading">Work experience</h2>
+<div class="work">
+<div class="role">
+<h3>AI Engineer</h3>
+<p>Singapore law firm · Remote</p>
+<p class="date"><time datetime="2026-04">April 2026</time> – Present</p>
+</div>
+<div class="job">
+<p>I use Amazon Textract and language models to extract details from scanned reports and receipts. I built checks that flag missing amounts and conflicting names before staff review the Word draft.</p>
+<div class="links">
+<a href="experience.html">Read the OCR case study <span class="arr" aria-hidden="true">→</span></a>
+<a href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</section>
+<section id="solutions" aria-labelledby="kaggle-heading">
+<div class="section-title"><h2 id="kaggle-heading">Kaggle solutions</h2>
+<a href="https://www.kaggle.com/myominhtet/competitions">Competition history <span class="ext" aria-hidden="true">↗</span></a></div>
+<div class="projects"><article class="project">
+<div class="tagline"><span class="award">Gold</span><span>WSDM Cup · 2025</span></div>
+<h3><a href="wsdm.html">Multilingual Chatbot Arena</a></h3>
+<p>Predicting which response a person prefers with a multilingual Qwen judge.</p>
+<dl>
+<div><dt>Place</dt><dd>5th <small>/ 950</small></dd></div>
+<div><dt>Accuracy</dt><dd>0.712627</dd></div>
+</dl>
+<div class="links">
+<a href="wsdm.html" aria-label="Read the Multilingual Chatbot Arena report">Read report <span class="arr" aria-hidden="true">→</span></a>
+<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/wsdm" aria-label="Multilingual Chatbot Arena source code">Source code <span class="ext" aria-hidden="true">↗</span></a>
+</div>
+</article><article class="project">
+<div class="tagline"><span class="award">Silver</span><span>ROGII · 2026</span></div>
+<h3><a href="rogii.html">Wellbore Geology Prediction</a></h3>
+<p>Tracking rock layers with gamma-ray signals, particle filters and LightGBM.</p>
+<dl>
+<div><dt>Place</dt><dd>85th <small>/ 6,125</small></dd></div>
+<div><dt>RMSE</dt><dd>7.545</dd></div>
+</dl>
+<div class="links">
+<a href="rogii.html" aria-label="Read the Wellbore Geology Prediction report">Read report <span class="arr" aria-hidden="true">→</span></a>
+<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/rogii" aria-label="Wellbore Geology Prediction source code">Source code <span class="ext" aria-hidden="true">↗</span></a>
+</div>
+</article><article class="project">
+<div class="tagline"><span class="award">Bronze</span><span>Kaggle · 2023</span></div>
+<h3><a href="science-exam.html">LLM Science Exam</a></h3>
+<p>Ranking answers with two DeBERTa models and three Wikipedia collections.</p>
+<dl>
+<div><dt>Place</dt><dd>266th <small>/ 2,664</small></dd></div>
+<div><dt>MAP@3</dt><dd>0.894498</dd></div>
+</dl>
+<div class="links">
+<a href="science-exam.html" aria-label="Read the LLM Science Exam report">Read report <span class="arr" aria-hidden="true">→</span></a>
+<a href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/science-exam" aria-label="LLM Science Exam source code">Source code <span class="ext" aria-hidden="true">↗</span></a>
+</div>
+</article></div>
+</section>
 </main>
 </body></html>

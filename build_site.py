@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
 REPO = "https://github.com/myominhtet/ml-portfolio"
 PUBLIC = "https://myominhtet.github.io/"
+KAGGLE = "https://www.kaggle.com/myominhtet/competitions"
 REPORTS = [
     dict(slug="wsdm", medal="Gold", title="Multilingual Chatbot Arena", event="WSDM Cup",
          summary="Predicting which response a person prefers with a multilingual Qwen judge.",
@@ -43,10 +44,10 @@ def page(title, summary, contents, *, slug=""):
 <meta property="og:title" content="Myo Min Htet · {escape(title)}">
 <meta property="og:description" content="{escape(summary)}">
 <meta property="og:type" content="{'website' if home else 'article'}">
-<meta name="theme-color" content="{'#000000' if home else '#ffffff'}">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 {"" if home else '<script src="assets/examples.js" defer></script>'}
 </head>
 <body class="{'home' if home else 'report'}">
@@ -55,19 +56,57 @@ def page(title, summary, contents, *, slug=""):
 """
 
 
-def medal(r):
-    return f'<span class="medal {r["medal"].lower()}"><i></i>{r["medal"]}</span>'
+def award(r):
+    return f'<span class="award">{r["medal"]}</span><span>{r["event"]} · {r["year"]}</span>'
+
+
+def project(r):
+    slug = r["slug"]
+    return f"""<article class="project">
+<div class="tagline">{award(r)}</div>
+<h3><a href="{slug}.html">{r['title']}</a></h3>
+<p>{r['summary']}</p>
+<dl>
+<div><dt>Place</dt><dd>{r['rank']} <small>/ {r['teams']}</small></dd></div>
+<div><dt>{r['metric']}</dt><dd>{r['score']}</dd></div>
+</dl>
+<div class="links">
+<a href="{slug}.html" aria-label="Read the {r['title']} report">Read report {ARROW}</a>
+<a href="{REPO}/tree/main/projects/{slug}" aria-label="{r['title']} source code">Source code {EXT}</a>
+</div>
+</article>"""
 
 
 def home():
     intro = ("I’m an AI engineer at a Singapore law firm. I build software that reads "
              "scanned documents and helps staff check the details before drafting a report.")
     body = f"""<div class="bio">
-<p class="eyebrow">Machine learning engineer</p>
-<h1>Myo Min Htet</h1>
+<div><p class="eyebrow">Machine learning engineer</p>
+<h1>Myo Min Htet</h1></div>
 <p class="intro">{intro}</p>
 </div>
-<img class="hero-art" src="assets/medals.svg" width="580" height="408" alt="Gold, silver and bronze Kaggle competition medals">
+<section id="experience" aria-labelledby="work-heading">
+<h2 id="work-heading">Work experience</h2>
+<div class="work">
+<div class="role">
+<h3>AI Engineer</h3>
+<p>Singapore law firm · Remote</p>
+<p class="date"><time datetime="2026-04">April 2026</time> – Present</p>
+</div>
+<div class="job">
+<p>I use Amazon Textract and language models to extract details from scanned reports and receipts. I built checks that flag missing amounts and conflicting names before staff review the Word draft.</p>
+<div class="links">
+<a href="experience.html">Read the OCR case study {ARROW}</a>
+<a href="reports/experience.pdf" download="Myo-Min-Htet-experience.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+</div>
+</section>
+<section id="solutions" aria-labelledby="kaggle-heading">
+<div class="section-title"><h2 id="kaggle-heading">Kaggle solutions</h2>
+<a href="{KAGGLE}">Competition history {EXT}</a></div>
+<div class="projects">{''.join(project(r) for r in REPORTS if "medal" in r)}</div>
+</section>
 """
     return page("Machine learning engineer", intro, body)
 
@@ -96,7 +135,7 @@ def report(i, r):
     content = content.replace(anchor, f'<div data-example="{slug}" hidden></div>\n' + anchor)
     source = f'<a class="repo" href="{REPO}/tree/main/{path}">{CODE} Source code {EXT}</a>' if i < 3 else ""
     if i < 3:
-        meta = f'{medal(r)}<span>{r["event"]} · {r["year"]}</span>'
+        meta = award(r)
         stats = f'<b>{r["rank"]} of {r["teams"]}</b> teams <span>·</span> <b>{r["score"]}</b> final {r["metric"] if i else "accuracy"}'
     else:
         meta = '<span>Experience · Document engineering</span>'
@@ -104,7 +143,7 @@ def report(i, r):
     nxt = REPORTS[(i + 1) % len(REPORTS)]
     body = f"""<div class="wrap">
 <div class="report-title">
-<a class="back" href="index.html">← Portfolio</a>
+<a class="back" href="index.html#{'solutions' if i < 3 else 'experience'}">← Portfolio</a>
 <div class="tagline">{meta}</div><h1>{r['title']}</h1>
 <div class="report-meta"><div class="stats">{stats}</div>
 <a class="download" href="reports/{slug}.pdf" download="Myo-Min-Htet-{slug}.pdf">Download PDF <span aria-hidden="true">↓</span></a></div></div>

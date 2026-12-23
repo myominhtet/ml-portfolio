@@ -25,7 +25,7 @@ PRINT = """
   .text pre code {font-size:8.3pt;line-height:1.3}
   table {font-size:9.75pt;line-height:1.32}
   th,td {padding:8px 11px}
-  .text a {text-decoration-color:#1643c9}
+  .text a {text-decoration-color:currentColor}
   .table-wrap {border-radius:8px}
 """
 COMPACT = """
@@ -59,9 +59,9 @@ def export(page, slug, split):
         path=SITE / "reports" / f"{slug}.pdf",
         format="A4", print_background=True, display_header_footer=True, tagged=True,
         margin=dict(left="17mm", right="17mm", top="20mm", bottom="18mm"),
-        header_template=f'<div style="font:600 10px sans-serif;color:#204ce2;{layout}">'
+        header_template=f'<div style="font:600 10px sans-serif;color:#000;{layout}">'
                         '<span>MYO MIN HTET</span><span>MACHINE LEARNING ENGINEER</span></div>',
-        footer_template=f'<div style="font:10px sans-serif;color:#445474;{layout}">'
+        footer_template=f'<div style="font:10px sans-serif;color:#000;{layout}">'
                         f'<span>myominhtet.github.io/{slug}.html</span>'
                         '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     )
