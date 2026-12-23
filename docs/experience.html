@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCR for legal document review · Myo Min Htet</title>
+<meta name="description" content="How I turn scanned reports and receipts into editable drafts and keep uncertain amounts visible to reviewers.">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/examples.js" defer></script>
+</head>
+<body class="report">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="index.html" aria-label="Myo Min Htet home"><img width="35" height="35" src="assets/mark.svg" alt="">MMH</a>
+<a href="index.html#solutions">Solutions</a>
+<a href="index.html#experience">Experience</a>
+<a class="git" href="https://github.com/myominhtet">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main"><div class="wrap">
+<div class="report-title">
+<a class="back" href="index.html#experience">← Portfolio</a>
+<div class="tagline"><span>Experience · Document engineering</span></div><h1>OCR for legal document review</h1>
+<div class="stats">AI Engineer · Singapore law firm · Remote · April 2026 to present</div></div>
+<div class="columns">
+<aside><nav aria-label="In this report"><h2>On this page</h2><a href="#keeping-a-missing-amount-visible">Keeping a missing amount visible</a><a href="#from-scan-to-draft">From scan to draft</a><a href="#how-i-test-the-workflow">How I test the workflow</a></nav></aside>
+<article class="text"><p>I work on a document pipeline that turns scanned reports and receipts into editable Word drafts. One of the most important design decisions is what to do when a page is legible enough to identify a receipt, but the amount is unreadable.</p>
+<h2 id="keeping-a-missing-amount-visible">Keeping a missing amount visible</h2>
+<p>Suppose a packet contains two receipts. One shows 120.00 and the other has a smudged total. If the second receipt disappears during extraction, a draft can look complete while understating the expense.</p>
+<p>In our workflow, the second receipt keeps its own entry. The draft can show the known amount and flag the missing one for staff. When staff retry extraction on the same document, a successful read fills in that entry.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Illustrative input</th>
+  <th>What the reviewer sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>First receipt shows 120.00</td>
+  <td>One recorded amount</td>
+</tr>
+<tr>
+  <td>Second receipt has an unreadable amount</td>
+  <td>120.00 known, one amount awaiting review</td>
+</tr>
+<tr>
+  <td>Retry reads 35.00</td>
+  <td>Two amounts totaling 155.00</td>
+</tr>
+<tr>
+  <td>Same record retried again</td>
+  <td>Still two amounts totaling 155.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>This example uses invented values. A later extraction that fails to read a previously recorded amount must also leave the earlier value intact.</p>
+<div data-example="experience" hidden></div>
+<h2 id="from-scan-to-draft">From scan to draft</h2>
+<p>I work across the Python API and background workers. Documents arrive in Amazon S3. Workers use SQS to coordinate OCR jobs with Amazon Textract. The pipeline preserves page boundaries so staff can locate the source of a proposed field.</p>
+<p>A language model proposes structured values from the OCR text. Validation checks for missing evidence, conflicting identities and incomplete amounts. Staff can review or correct those values before relying on the draft. The document service assembles the reviewed information into editable Word templates.</p>
+<p>This separation matters for dates, too. A scanner can read a print timestamp perfectly. A reviewer still needs to know whether the timestamp is the date the letter was issued.</p>
+<h2 id="how-i-test-the-workflow">How I test the workflow</h2>
+<p>I use regression cases for duplicate events, partial extraction, identity conflicts and missing evidence. I also replay saved OCR responses through the document generator and inspect rendered drafts. Replaying a fixed input makes changes to extraction and formatting easier to isolate. It leaves two separate questions for review. Did OCR read the source correctly, and did the extracted value belong in this field?</p>
+<p><strong>Tools</strong> · Python, FastAPI, SQLAlchemy, PostgreSQL, Amazon S3, SQS, Textract, python-docx and docxtpl.</p>
+<p>This overview describes my engineering experience. All source documents, templates, internal code and review records stay private.</p>
+
+<a class="next" href="wsdm.html"><span><small>Up next</small>Multilingual Chatbot Arena</span><span class="arr" aria-hidden="true">→</span></a>
+</article></div></div></main>
+<footer class="wrap"><b>Myo Min Htet</b><a href="https://www.kaggle.com/myominhtet/competitions">Kaggle <span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/myominhtet">GitHub <span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/myominhtet/ml-portfolio">Repository <span class="ext" aria-hidden="true">↗</span></a></footer>
+</body></html>

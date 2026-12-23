@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 408" fill="none">
+ <title>Three competition medals on blue ribbons</title>
+ <defs>
+  <linearGradient id="tape">
+   <stop stop-color="#0b2374"/><stop offset=".04" stop-color="#3159eb"/>
+   <stop offset=".18" stop-color="#4978fc"/><stop offset=".29" stop-color="#2f5af2"/>
+   <stop offset=".65" stop-color="#1b46da"/><stop offset=".93" stop-color="#1b3cbd"/><stop offset="1" stop-color="#0d2896"/>
+  </linearGradient>
+  <linearGradient id="satin" x2="0" y2="1">
+   <stop stop-color="#081951" stop-opacity=".3"/><stop offset=".62" stop-color="#b3defe" stop-opacity=".06"/><stop offset=".88" stop-color="#041847" stop-opacity=".46"/><stop offset=".95" stop-color="#829cf6" stop-opacity=".5"/><stop offset="1" stop-color="#041c74" stop-opacity=".7"/>
+  </linearGradient>
+  <pattern id="weave" width="4" height="3" patternUnits="userSpaceOnUse">
+   <path d="M0 .6H4" stroke="#fff" stroke-opacity=".16" stroke-width=".8"/>
+   <path d="M1 0v3M3 0v3" stroke="#001857" stroke-opacity=".15" stroke-width=".6"/>
+  </pattern>
+  <linearGradient id="gold" x2=".85" y2=".75">
+   <stop stop-color="#b3680d"/><stop offset=".1" stop-color="#ffe294"/><stop offset=".23" stop-color="#fff5c3"/><stop offset=".42" stop-color="#efb443"/><stop offset=".6" stop-color="#d68d1d"/><stop offset=".8" stop-color="#ffdc70"/><stop offset=".94" stop-color="#ffebaa"/><stop offset="1" stop-color="#c88a29"/>
+  </linearGradient>
+  <linearGradient id="silver" x2=".85" y2=".75">
+   <stop stop-color="#677386"/><stop offset=".15" stop-color="#d2dfef"/><stop offset=".27" stop-color="#f8fbff"/><stop offset=".52" stop-color="#a1b0c5"/><stop offset=".66" stop-color="#8c9db1"/><stop offset=".85" stop-color="#d9e3ed"/><stop offset="1" stop-color="#8998ac"/>
+  </linearGradient>
+  <linearGradient id="bronze" x2=".85" y2=".75">
+   <stop stop-color="#8d431f"/><stop offset=".15" stop-color="#f2bc86"/><stop offset=".25" stop-color="#ffe0bf"/><stop offset=".54" stop-color="#c37749"/><stop offset=".62" stop-color="#ad5830"/><stop offset=".84" stop-color="#efae7e"/><stop offset="1" stop-color="#b2673c"/>
+  </linearGradient>
+  <linearGradient id="shine" x1=".2" y1=".05" x2=".7" y2="1">
+   <stop stop-color="white" stop-opacity=".66"/><stop offset=".4" stop-color="white" stop-opacity="0"/>
+   <stop offset=".82" stop-color="#241400" stop-opacity=".22"/><stop offset="1" stop-color="white" stop-opacity=".2"/>
+  </linearGradient>
+  <filter id="shadow" filterUnits="userSpaceOnUse" x="-185" y="-400" width="370" height="590">
+   <feDropShadow dx="3" dy="14" stdDeviation="10" flood-color="#283552" flood-opacity=".17"/>
+   <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#1e2731" flood-opacity=".16"/>
+  </filter>
+  <g id="leaf">
+   <path d="M0 0Q-10 -8 -2 -22Q5 -10 0 0M3 -2Q3 -15 16 -18Q13 -6 3 -2Z"/>
+  </g>
+  <g id="laurel">
+   <path d="M-5 59Q-68 46 -57 -22" fill="none" stroke="currentColor" stroke-width="2.1"/>
+   <use href="#leaf" transform="translate(-13 56) rotate(-72)"/>
+   <use href="#leaf" transform="translate(-25 50) rotate(-60)"/>
+   <use href="#leaf" transform="translate(-35 44) rotate(-50)"/>
+   <use href="#leaf" transform="translate(-44 35) rotate(-38)"/>
+   <use href="#leaf" transform="translate(-51 23) rotate(-27)"/>
+   <use href="#leaf" transform="translate(-56 10) rotate(-14)"/>
+   <use href="#leaf" transform="translate(-58 -4) rotate(-4)"/>
+   <use href="#leaf" transform="translate(-57 -18) rotate(13)"/>
+  </g>
+  <path id="star" d="M0 -47 L11.4 -14.8 46 -14.8 18 5.8 28 39 0 19 -28 39 -18 5.8 -46 -14.8 -11.4 -14.8Z"/>
+  <g id="emblem">
+   <use href="#laurel"/><use href="#laurel" transform="scale(-1 1)"/>
+   <circle cy="59" r="3"/>
+   <g transform="translate(0 -57) scale(.155)"><use href="#star"/><use href="#star" transform="translate(-116 22) scale(.62)"/><use href="#star" transform="translate(116 22) scale(.62)"/></g>
+  </g>
+  <g id="ribbon">
+   <path d="M-37 -385H37V-117L18 -104H-18L-37 -117Z" fill="url(#tape)"/>
+   <path d="M-26 -385V-112M26 -385V-112" stroke="#e9f4ff" stroke-width="4"/>
+   <path d="M-19 -385V-108M19 -385V-108" stroke="#e9f4ff" stroke-width="1.5"/>
+   <path d="M-37 -385H37V-117L18 -104H-18L-37 -117Z" fill="url(#weave)"/>
+   <path d="M-37 -385H37V-117L18 -104H-18L-37 -117Z" fill="url(#satin)"/>
+   <path d="M-37 -117L0 -107 37 -117 18 -104H-18Z" fill="#021b73" opacity=".6"/>
+  </g>
+  <g id="medal">
+   <rect x="-32" y="-130" width="64" height="30" rx="9" stroke="currentColor" stroke-width="9"/>
+   <rect x="-32" y="-131" width="64" height="30" rx="9" fill="none" stroke="url(#shine)" stroke-width="6"/>
+   <rect x="-11" y="-107" width="22" height="20" rx="6" stroke="currentColor" stroke-width="2"/>
+   <use href="#ribbon" fill="none"/>
+   <circle cy="5" r="100" fill="currentColor"/>
+   <circle cy="2" r="99" stroke="currentColor" stroke-width="2"/>
+   <circle r="100"/>
+   <circle r="99" fill="url(#shine)"/>
+   <circle r="95" stroke="currentColor" stroke-width="1" opacity=".7"/>
+   <circle cy="1" r="93.8" stroke="white" stroke-width="1.5" opacity=".7"/>
+   <circle r="89.5" fill="none" stroke="currentColor" opacity=".67" stroke-width="6" stroke-dasharray="1 3.016"/>
+   <circle r="85" fill="none" stroke="currentColor" stroke-width="3"/>
+   <circle cy="1" r="83" fill="none" stroke="white" stroke-width="2" opacity=".76"/>
+   <circle r="80" stroke="currentColor" stroke-width=".8"/>
+   <circle r="78.6" fill="url(#shine)" opacity=".32"/>
+   <use href="#emblem" fill="currentColor" opacity=".82" transform="translate(0 1.5)"/>
+   <use href="#emblem" fill="white" opacity=".85" transform="translate(0 -1)"/>
+   <use href="#emblem"/>
+   <g transform="translate(0 -3) scale(.84)">
+    <use href="#star" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" transform="translate(0 3)"/>
+    <use href="#star" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0 -47V0L-11.4 -14.8ZM-46 -14.8L0 0L-18 5.8ZM28 39L0 0L18 5.8Z" fill="white" opacity=".62"/>
+    <path d="M0 -47V0L11.4 -14.8ZM-28 39L0 0V19ZM46 -14.8L0 0L18 5.8Z" fill="currentColor" opacity=".57"/>
+   </g>
+  </g>
+ </defs>
+ <g filter="url(#shadow)" transform="translate(150 186) rotate(-14) scale(.94)" color="#526077" fill="url(#silver)"><use href="#medal"/></g>
+ <g filter="url(#shadow)" transform="translate(430 186) rotate(14) scale(.94)" color="#863f1f" fill="url(#bronze)"><use href="#medal"/></g>
+ <g filter="url(#shadow)" transform="translate(290 248) scale(1.13)" color="#a36110" fill="url(#gold)"><use href="#medal"/></g>
+</svg>

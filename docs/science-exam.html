@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Science Exam · Myo Min Htet</title>
+<meta name="description" content="Ranking answers with two DeBERTa models and three Wikipedia collections.">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/examples.js" defer></script>
+</head>
+<body class="report">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="index.html" aria-label="Myo Min Htet home"><img width="35" height="35" src="assets/mark.svg" alt="">MMH</a>
+<a href="index.html#solutions">Solutions</a>
+<a href="index.html#experience">Experience</a>
+<a class="git" href="https://github.com/myominhtet">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main"><div class="wrap">
+<div class="report-title">
+<a class="back" href="index.html#solutions">← Portfolio</a>
+<div class="tagline"><span class="medal bronze"><i></i>Bronze</span><span>Kaggle · 2023</span></div><h1>LLM Science Exam</h1>
+<div class="stats"><b>266th of 2,664</b> teams <span>·</span> <b>0.894498</b> final MAP@3</div></div>
+<div class="columns">
+<aside><nav aria-label="In this report"><h2>On this page</h2><a href="#one-question-three-searches">One question, three searches</a><a href="#six-votes-on-the-same-five-answers">Six votes on the same five answers</a><a href="#run-the-reconstruction">Run the reconstruction</a><a class="repo" href="https://github.com/myominhtet/ml-portfolio/tree/main/projects/science-exam"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Source code <span class="ext" aria-hidden="true">↗</span></a></nav></aside>
+<article class="text"><p>I entered solo. Each question had five possible answers. I could return three, in order. A correct answer in first place earned one point, in second place half a point and in third place a third of a point. The <a href="https://www.kaggle.com/competitions/kaggle-llm-science-exam/leaderboard">final leaderboard</a> used the average across questions.</p>
+<p><a href="https://github.com/myominhtet/ml-portfolio/blob/main/projects/science-exam/exam.py">Retrieval and inference</a> · <a href="https://github.com/myominhtet/ml-portfolio/blob/main/projects/science-exam/test_exam.py">Tests</a> · <a href="https://www.kaggle.com/competitions/kaggle-llm-science-exam/overview/evaluation">Evaluation rules</a></p>
+<h2 id="one-question-three-searches">One question, three searches</h2>
+<p>A question about the hardness of a mineral might never mention “Mohs” in the question itself. One of the answers might. I included every option in the search query and repeated the question three times so the options had less influence than the question.</p>
+<p>I built on <a href="https://www.kaggle.com/code/mbanaei/86-2-with-only-270k-articles">Mohammadreza Banaei’s open-book notebook</a>. The starting point searched two collections and scored them with one Longformer reader. I added a third collection and used two DeBERTa multiple-choice checkpoints across all three.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+  <th>Wikipedia collection</th>
+  <th>Fields searched</th>
+  <th style="text-align:right">Passages passed to each reader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.kaggle.com/datasets/mbanaei/stem-wiki-cohere-no-emb">STEM subset</a></td>
+  <td>Title and body</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td><a href="https://www.kaggle.com/datasets/mbanaei/all-paraphs-parsed-expanded">Parsed STEM articles</a></td>
+  <td>Title, section and body</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td><a href="https://www.kaggle.com/datasets/nbroad/wiki-20220301-en-sci">Science subset</a></td>
+  <td>Title, URL and body</td>
+  <td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The search used TF-IDF over sequences of one to three words. For each question batch, I restricted the vocabulary to terms in the queries and estimated document frequencies on up to 500,000 records per collection. A word missing from every query cannot contribute to a match. Restricting the vocabulary also changes the vector lengths used for normalization.</p>
+<p>I scored documents in blocks and kept ten matches per question per block. A document outside a block’s top ten already has ten competitors ahead of it. It cannot improve the global top ten. That let me merge a small set of candidates without keeping the full question-by-document score matrix.</p>
+<h2 id="six-votes-on-the-same-five-answers">Six votes on the same five answers</h2>
+<p>I built one context per collection from the retrieved bodies, capped each at 5,120 <strong>characters</strong>, then scored A through E with each checkpoint. One reader used <a href="https://www.kaggle.com/datasets/mgoksu/llm-science-run-context-2">the public context model from mgoksu</a>. The other checkpoint is private.</p>
+<p>I applied softmax to each of the six sets of logits and averaged the resulting probabilities. This bounds each reader’s influence. A very large raw score from one reader can otherwise overwhelm several readers that agree on a different choice.</p>
+<p>My submitted notebook <strong>version 19</strong> scored <strong>0.898252</strong> on the public split and <strong>0.894498</strong> on the final split. A later experiment scored 0.895963 public and 0.896113 private. Only the earlier result counted toward my medal. That gap is why I keep the version number with each evaluation.</p>
+<div data-example="science-exam" hidden></div>
+<h2 id="run-the-reconstruction">Run the reconstruction</h2>
+<p>From this directory, use Python 3.10 or later. The example searches a tiny collection of invented passages and combines fixed example logits. It needs no downloads beyond the Python dependencies.</p>
+<pre><code class="language-bash">python3 -m pip install -r requirements.txt
+python3 exam.py
+python3 -m unittest discover -v
+</code></pre>
+<p>The example ranks <strong>C A B</strong>. The tests cover the merge across block boundaries, probability averaging, invalid scores and partial credit.</p>
+<h3>Score local questions</h3>
+<p>The full inference path takes a CSV with columns <code>id,prompt,A,B,C,D,E</code>, plus an optional <code>answer</code> column. Supply three JSON Lines files named <code>stem.jsonl</code>, <code>sections.jsonl</code> and <code>science.jsonl</code>. Each line contains a document with a required <code>text</code> field and optional <code>title</code>, <code>section</code> and <code>url</code> fields. Provide two local DeBERTa multiple-choice checkpoints, each with its tokenizer.</p>
+<pre><code class="language-bash">python3 -m pip install torch transformers sentencepiece
+python3 exam.py --questions questions.csv --corpus wiki \
+  --readers reader-one reader-two --out predictions.csv
+</code></pre>
+<p>This implementation loads one collection into memory at a time. The original built a vocabulary for each batch of 600 or 800 questions. This version builds one vocabulary for the whole CSV. It uses a standard English stop list, smaller search blocks and a default token limit of 512 per question-option pair. Set <code>--max-tokens</code> to a length your models support. The token limit protects the question and answer when the retrieved text is long.</p>
+<p>I tested the file-to-CSV path with a tiny randomly initialized model. The competition corpora and weights are excluded. The example demonstrates the method and cannot reproduce the historical score by itself.</p>
+
+<a class="next" href="experience.html"><span><small>Up next</small>OCR for legal document review</span><span class="arr" aria-hidden="true">→</span></a>
+</article></div></div></main>
+<footer class="wrap"><b>Myo Min Htet</b><a href="https://www.kaggle.com/myominhtet/competitions">Kaggle <span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/myominhtet">GitHub <span class="ext" aria-hidden="true">↗</span></a><a href="https://github.com/myominhtet/ml-portfolio">Repository <span class="ext" aria-hidden="true">↗</span></a></footer>
+</body></html>
